@@ -16,6 +16,13 @@ function globalValidator(context = {}) {
 
 
 const validators = {
+    ASM_WEEKLY_EXPOSURE_SUMMARY: (context = {}) => {
+        const severities = ['critical', 'high', 'medium', 'low'];
+        return severities.every((key) => Number.isInteger(context[key]) && context[key] >= 0)
+            && context.total === severities.reduce((total, key) => total + context[key], 0)
+            && typeof context.dashboardUrl === 'string' && /^https?:\/\//.test(context.dashboardUrl)
+            && typeof context.subject === 'string' && typeof context.reportDate === 'string';
+    },
     "global": globalValidator
 }
 

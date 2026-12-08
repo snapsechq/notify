@@ -1,4 +1,5 @@
 module.exports = [
+    { template_id: 'ASM_WEEKLY_EXPOSURE_SUMMARY', template_path: '/templates/email/ASM_WEEKLY_EXPOSURE_SUMMARY.hbs', active: true, type: 'email' },
     {
         template_id: "LOGIN_OTP",
         template_path: "/templates/email/LOGIN_OTP.hbs",
