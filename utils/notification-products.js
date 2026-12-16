@@ -1,3 +1,10 @@
+const NOTIFICATION_PRODUCTS = [
+    { label: 'UniRisk', value: 'unirisk' },
+    { label: 'Xpose', value: 'xpose' },
+    { label: 'AssetIQ', value: 'assetiq' },
+    { label: 'Strike', value: 'strike' },
+];
+
 const PRODUCT_ALIASES = {
     vm: 'unirisk', asm: 'xpose', casm: 'xpose',
     aim: 'assetiq', caim: 'assetiq', assetinventory: 'assetiq',
@@ -7,7 +14,7 @@ const PRODUCT_ALIASES = {
 function normalizeProduct(value) {
     if (typeof value !== 'string') return value;
     const key = value.toLowerCase();
-    return PRODUCT_ALIASES[key] || (['unirisk', 'xpose', 'assetiq', 'strike'].includes(key) ? key : value);
+    return PRODUCT_ALIASES[key] || (NOTIFICATION_PRODUCTS.some(product => product.value === key) ? key : value);
 }
 
 function normalizeEventKey(key) {
@@ -35,4 +42,4 @@ function notificationOriginAliases(value) {
     return [...new Set([canonical, ...aliases, ...aliases.map(key => key.toUpperCase())])];
 }
 
-module.exports = { normalizeProduct, normalizeEventKey, normalizeNotification, notificationOriginAliases };
+module.exports = { NOTIFICATION_PRODUCTS, normalizeProduct, normalizeEventKey, normalizeNotification, notificationOriginAliases };

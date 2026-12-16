@@ -1,4 +1,4 @@
-const { normalizeNotification } = require("../utils/notification-products");
+const { normalizeNotification, NOTIFICATION_PRODUCTS } = require("../utils/notification-products");
 const Notification = require("../models/notifications.model");
 const { ObjectId } = require("mongoose").Types;
 const axios = require("axios");
@@ -105,7 +105,7 @@ const getAllNotifications = async (orgId, userId, filter = {}, page = 1, limit =
         });
 
         const supportedFilters = {};
-        supportedFilters.product = ["WAS", "unirisk", "xpose", "VS", "assetiq", "strike"];
+        supportedFilters.product = NOTIFICATION_PRODUCTS.map(product => ({ ...product }));
 
         return { notifications: denoisedNotifications, total, unseen, filters: supportedFilters };
     } catch (err) {
