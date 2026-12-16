@@ -1,3 +1,4 @@
+const { normalizeActivity } = require("../../utils/activity-products");
 const { mqbroker } = require("../../services/rabbitmq.service");
 const { connectDb } = require("../../models/connectDb");
 const activityService = require("../../services/activity.service");
@@ -41,6 +42,8 @@ async function activityLogsHandler(payload, msg, channel) {
   // }
 
   try {
+    payload = normalizeActivity(payload);
+
     // Store raw activity log regardless of type or validity
     await ActivityLog.create({ payload }).catch((err) =>
       console.error("[!] Failed to store raw activity log:", err.message),
@@ -66,7 +69,7 @@ async function activityLogsHandler(payload, msg, channel) {
     let endpoint = originalUrl?.split("?")[0] || path;
 
     // FIX: Normalize endpoint for VM service
-    if (origin === "vm") {
+    if (origin === "unirisk") {
       endpoint = endpoint.replace(/\/\/+/g, "/");
       if (!endpoint.startsWith("/vm") && !endpoint.startsWith("/csm")) {
         endpoint = `/vm${endpoint}`;

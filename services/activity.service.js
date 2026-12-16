@@ -1,3 +1,5 @@
+const { normalizeActivity, normalizeActivityFilter } = require("../utils/activity-products");
+const { NOTIFICATION_PRODUCTS } = require("../utils/notification-products");
 const Activity = require("../models/activity.model");
 
 const aimMap = require('./activity-maps/aim');
@@ -63,7 +65,7 @@ const parseActivity = (endpoint, method) => {
 
 const createActivity = async (orgId, activity) => {
     try {
-        const created = await Activity.create({ orgId, ...activity });
+        const created = await Activity.create({ orgId, ...normalizeActivity(activity) });
 
         return created;
     }
@@ -76,8 +78,8 @@ const createActivity = async (orgId, activity) => {
 
 const getAllActivity = async (orgId, filter = {}, page = 1, limit = 10, sortBy = 'createdAt', sortAs = "desc") => {
     try {
-        const activity = await Activity.find({ orgId, ...filter }).sort({ [sortBy]: sortAs == 'desc' ? -1 : 1 }).skip((page - 1) * limit).limit(limit);
-        const total = await Activity.countDocuments({ orgId, ...filter });
+        const activity = await Activity.find({ orgId, ...normalizeActivityFilter(filter) }).sort({ [sortBy]: sortAs == 'desc' ? -1 : 1 }).skip((page - 1) * limit).limit(limit);
+        const total = await Activity.countDocuments({ orgId, ...normalizeActivityFilter(filter) });
 
 
         const distinctActionTypes = await Activity.distinct('resourceMeta.actionType', { orgId: orgId });
@@ -91,9 +93,7 @@ const getAllActivity = async (orgId, filter = {}, page = 1, limit = 10, sortBy =
             key: "origin",
             description: "Filter activity by product",
             filters: [
-                { label: "ASM", value: "asm" },
-                { label: "VM", value: "vm" },
-                { label: "AIM", value: "aim" },
+                ...NOTIFICATION_PRODUCTS.map(product => ({ ...product })),
                 { label: "VS", value: "vs" },
                 { label: "WAS", value: "was" },
             ]
@@ -161,8 +161,8 @@ const getAllActivity = async (orgId, filter = {}, page = 1, limit = 10, sortBy =
 
 const queryActivity = async (filter = {}, page = 1, limit = 10, sortBy = 'createdAt', sortAs = "desc") => {
     try {
-        const activity = await Activity.find(filter).sort({ [sortBy]: sortAs == 'desc' ? -1 : 1 }).skip((page - 1) * limit).limit(limit);
-        const total = await Activity.countDocuments(filter);
+        const activity = await Activity.find(normalizeActivityFilter(filter)).sort({ [sortBy]: sortAs == 'desc' ? -1 : 1 }).skip((page - 1) * limit).limit(limit);
+        const total = await Activity.countDocuments(normalizeActivityFilter(filter));
 
         return { activity, total };
     }

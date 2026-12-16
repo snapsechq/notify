@@ -1,3 +1,4 @@
+const { normalizeActivityFilter } = require("../utils/activity-products");
 
 const activityService = require('../services/activity.service');
 const { catchError } = require("../utils/catchError");
@@ -55,7 +56,7 @@ const getOrgActivityWithStats = catchError(async (req, res) => {
 
     // For stats, fetch all matching activity (no pagination)
     const Activity = require("../models/activity.model");
-    const match = { orgId, ...filter };
+    const match = { orgId, ...normalizeActivityFilter(filter) };
     const allActivity = await Activity.find(match);
 
     // 1. User and number of logs

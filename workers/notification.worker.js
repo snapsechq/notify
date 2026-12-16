@@ -1,3 +1,4 @@
+const { normalizeNotification } = require("../utils/notification-products");
 const { mqbroker } = require("../services/rabbitmq.service");
 const { connectDb } = require("../models/connectDb");
 const notificationService = require("../services/notification.service");
@@ -5,6 +6,10 @@ const orgMembersResolver = require("../services/org.resolver");
 
 async function notificationHandler(payload, msg, channel) {
     try {
+        payload = normalizeNotification(payload);
+        if (payload.notification) {
+            payload.notification = normalizeNotification(payload.notification);
+        }
         const { orgId, notification, store, channels = [], authContext, orgCoverage, event_key } = payload;
         console.log(`[NOTIFY] Processing event: ${event_key} for Org: ${orgId}`);
 
