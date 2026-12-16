@@ -1,3 +1,4 @@
+const { normalizeNotification } = require("../utils/notification-products");
 const Notification = require("../models/notifications.model");
 const { ObjectId } = require("mongoose").Types;
 const axios = require("axios");
@@ -32,7 +33,7 @@ const resolveUserMetadata = async (userIds) => {
 
 const createNotification = async (orgId, notification) => {
     try {
-        const created = await Notification.create({ orgId, ...notification });
+        const created = await Notification.create({ orgId, ...normalizeNotification(notification) });
         return created;
     } catch (err) {
         console.log("[+] ERROR WHILE CREATING NOTIFICATION ", err.message);
@@ -104,7 +105,7 @@ const getAllNotifications = async (orgId, userId, filter = {}, page = 1, limit =
         });
 
         const supportedFilters = {};
-        supportedFilters.product = ["WAS", "VM", "ASM", "VS", "AIM", "STRIKE"];
+        supportedFilters.product = ["WAS", "unirisk", "xpose", "VS", "assetiq", "strike"];
 
         return { notifications: denoisedNotifications, total, unseen, filters: supportedFilters };
     } catch (err) {

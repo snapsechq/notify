@@ -1,3 +1,4 @@
+const { notificationOriginAliases } = require("../utils/notification-products");
 const notificationService = require("../services/notification.service");
 const crypto = require("crypto");
 
@@ -41,6 +42,8 @@ const getAllNotifications = async (req, res) => {
         } else if (typeof origin === "string") {
             origins = origin.split(",").map(o => o.trim()).filter(Boolean);
         }
+
+        origins = [...new Set(origins.flatMap(notificationOriginAliases))];
 
         if (origins.length === 1) {
             const singleOrigin = origins[0];
@@ -108,7 +111,7 @@ const getAllNotifications = async (req, res) => {
             if (!val) continue;
 
             if (key == 'product') {
-                const products = val.split(",").map(p => p.trim()).filter(p => p);
+                const products = val.split(",").map(p => p.trim()).filter(p => p).flatMap(notificationOriginAliases);
                 if (products.length > 0) {
                     filter['origin'] = products.length > 1 ? { $in: products } : products[0];
                 }
@@ -144,6 +147,8 @@ const markAllAsSeen = async (req, res) => {
         } else if (typeof origin === "string") {
             origins = origin.split(",").map(o => o.trim()).filter(Boolean);
         }
+
+        origins = [...new Set(origins.flatMap(notificationOriginAliases))];
 
         if (origins.length === 1) {
             const singleOrigin = origins[0];
