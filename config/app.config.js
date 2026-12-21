@@ -24,7 +24,7 @@ const appConfig = {
     VSCANNER_SERVICE_URL: Config.get("VSCANNER_SERVICE_URL", "http://vscanner"),
     CMDEXEC_SERVICE_URL: Config.get("CMDEXEC_SERVICE_URL", "http://cmdexec"),
     TM_SERVICE_URL: Config.get("TM_SERVICE_URL", "http://tm"),
-    ASSET_INVENTORY_SERVICE_URL: Config.get("ASSET_INVENTORY_SERVICE_URL", "http://asset-inventory"),
+    ASSET_INVENTORY_SERVICE_URL: Config.get("ASSET_INVENTORY_SERVICE_URL", "http://assetiq"),
     NOTIFY_SERVICE_URL: Config.get("NOTIFY_SERVICE_URL", "http://notify"),
     LOGO_URL: Config.get("LOGO_URL", "https://suite.snapsec.co/media/logos/snapsec.svg"),
 }
