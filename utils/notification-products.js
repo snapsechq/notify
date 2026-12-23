@@ -3,6 +3,8 @@ const NOTIFICATION_PRODUCTS = [
     { label: 'Xpose', value: 'xpose' },
     { label: 'AssetIQ', value: 'assetiq' },
     { label: 'Strike', value: 'strike' },
+    { label: 'AI Agent Builder', value: 'automation' },
+    { label: 'Auth', value: 'auth' },
 ];
 
 const PRODUCT_ALIASES = {
